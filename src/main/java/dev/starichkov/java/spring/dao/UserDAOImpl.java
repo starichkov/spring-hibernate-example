@@ -39,7 +39,10 @@ public class UserDAOImpl implements UserDAO {
     public void remove(int id) {
         Session session = sessionFactory.openSession();
         Transaction transaction = session.beginTransaction();
-        session.remove(get(id));
+        User user = session.find(User.class, id);
+        if (user != null) {
+            session.remove(user);
+        }
         transaction.commit();
         session.close();
     }

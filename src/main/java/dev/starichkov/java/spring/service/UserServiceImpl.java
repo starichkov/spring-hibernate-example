@@ -22,7 +22,7 @@ public class UserServiceImpl implements UserService {
     }
 
     public void updateUser(User user) {
-        userDAO.create(user);
+        userDAO.update(user);
     }
 
     public Collection<User> listUsers() {
@@ -34,6 +34,6 @@ public class UserServiceImpl implements UserService {
     }
 
     public void removeUser(int id) {
-
+        userDAO.remove(id);
     }
 }
